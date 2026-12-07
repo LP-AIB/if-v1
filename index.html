@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <title>Jogo do adivinha</title>
+</head>
+<body>
+
+    <h1>Jogo do adivinha</h1>
+    <!-- O texto na página passa a mostrar apenas o resumo final do jogo -->
+    <p id="dica">O jogo está a decorrer nas caixas flutuantes...</p>
+
+    <script>
+        // Sorteia o número secreto entre 1 e 10 e inicia o contador
+        let numeroSecreto = Math.floor(Math.random() * 10) + 1;
+        let tentativas = 0;
+        let mensagem = 'Adivinha o número entre 1 e 10 (tens 10 tentativas):';
+
+        // Ciclo que corre enquanto houver tentativas disponíveis (máximo 10)
+        while (tentativas < 10) {
+            // Abre a caixa flutuante para pedir o número ao utilizador
+            let entrada = prompt(`${mensagem}\n\nTentativa ${tentativas + 1} de 10:`);
+
+            // Se o utilizador clicar em "Cancelar", interrompe o jogo
+            if (entrada === null) {
+                dica.textContent = 'Jogo cancelado pelo utilizador.';
+                break;
+            }
+
+            let palpite = Number(entrada); // Converte o texto escrito para número
+            tentativas++;
+
+            // Verifica se acertou
+            if (palpite === numeroSecreto) {
+                let textoVitoria = `Acertaste! O número era ${numeroSecreto}. Precisaste de ${tentativas} tentativas.`;
+                alert(textoVitoria);
+                dica.textContent = textoVitoria;
+                break; // Termina o ciclo porque ganhou
+            } 
+            // Verifica se esgotou as 10 tentativas sem acertar
+            else if (tentativas === 10) {
+                let textoDerrota = `Perdeste! Esgotaste as 10 tentativas. O número era ${numeroSecreto}.`;
+                alert(textoDerrota);
+                dica.textContent = textoDerrota;
+            } 
+            // Atualiza a mensagem de pista para a próxima caixa prompt()
+            else {
+                let pista = palpite < numeroSecreto ? 'MAIOR' : 'MENOR';
+                mensagem = `Errado (${palpite})! Tenta um número ${pista}.`;
+            }
+        }
+    </script>
+
+</body>
+</html>
